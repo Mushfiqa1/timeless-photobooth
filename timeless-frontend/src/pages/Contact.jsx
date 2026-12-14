@@ -103,7 +103,7 @@ const Contact = ({ selectedService }) => {
             {/* Vision Message Box */}
             <div className="space-y-2">
               <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#5D4037]/80">Vision *</label>
-              <textarea rows="4" required maxLength={2000} value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} placeholder="Tell us about your celebration..." className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none resize-none"></textarea>
+              <textarea rows="4" required value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} placeholder="Tell us about your celebration..." className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none resize-none"></textarea>
             </div>
 
             <div className="pt-10 flex justify-center">
