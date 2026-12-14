@@ -36,6 +36,9 @@ const Contact = ({ selectedService }) => {
 
       if (response.ok) {
         setIsSubmitted(true);
+      } else if (response.status === 400) {
+        const { error } = await response.json().catch(() => ({}));
+        alert(`Please check your details: ${error || 'invalid input'}.`);
       } else {
         alert("Something went wrong. Please check your connection.");
       }
@@ -62,11 +65,11 @@ const Contact = ({ selectedService }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
               <div className="space-y-2">
                 <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#5D4037]/80">First Name *</label>
-                <input type="text" required value={formData.firstName} onChange={(e) => setFormData({...formData, firstName: e.target.value})} className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none" />
+                <input type="text" required maxLength={100} value={formData.firstName} onChange={(e) => setFormData({...formData, firstName: e.target.value})} className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none" />
               </div>
               <div className="space-y-2">
                 <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#5D4037]/80">Last Name *</label>
-                <input type="text" required value={formData.lastName} onChange={(e) => setFormData({...formData, lastName: e.target.value})} className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none" />
+                <input type="text" required maxLength={100} value={formData.lastName} onChange={(e) => setFormData({...formData, lastName: e.target.value})} className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none" />
               </div>
             </div>
 
@@ -74,7 +77,7 @@ const Contact = ({ selectedService }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
               <div className="space-y-2">
                 <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#5D4037]/80">Email Address *</label>
-                <input type="email" required value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none" />
+                <input type="email" required maxLength={254} value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none" />
               </div>
               <div className="space-y-2">
                 {/* Updated Label and Input for Mandatory Phone */}
@@ -82,6 +85,7 @@ const Contact = ({ selectedService }) => {
                 <input 
                   type="tel" 
                   required 
+                  maxLength={30}
                   placeholder="(647) 000-0000"
                   value={formData.phone} 
                   onChange={(e) => setFormData({...formData, phone: e.target.value})} 
@@ -99,7 +103,7 @@ const Contact = ({ selectedService }) => {
             {/* Vision Message Box */}
             <div className="space-y-2">
               <label className="block text-[10px] uppercase tracking-[0.3em] font-bold text-[#5D4037]/80">Vision *</label>
-              <textarea rows="4" required value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} placeholder="Tell us about your celebration..." className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none resize-none"></textarea>
+              <textarea rows="4" required maxLength={2000} value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} placeholder="Tell us about your celebration..." className="w-full bg-transparent border-b border-[#D7C4B7] py-2 outline-none resize-none"></textarea>
             </div>
 
             <div className="pt-10 flex justify-center">
