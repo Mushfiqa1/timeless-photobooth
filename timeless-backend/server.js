@@ -1,15 +1,26 @@
 const express = require('express');
 const { Resend } = require('resend'); 
 const cors = require('cors');
+const rateLimit = require('express-rate-limit');
 const app = express();
 require('dotenv').config();
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+app.set('trust proxy', 1);
+
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later.' },
+});
+
 app.use(express.json());
 app.use(cors({ origin: "https://timeless-photobooth.vercel.app" })); 
 
-app.post('/api/contact', async (req, res) => {
+app.post('/api/contact', contactLimiter, async (req, res) => {
   // 1. Added phone and date to the destructuring list
   const { firstName, lastName, email, phone, date, message } = req.body;
 
