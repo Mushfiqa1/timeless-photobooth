@@ -18,7 +18,13 @@ const contactLimiter = rateLimit({
 });
 
 app.use(express.json());
-app.use(cors({ origin: "https://timeless-photobooth.vercel.app" })); 
+app.use(cors({
+  origin: [
+    "https://timeless-photobooth.vercel.app",
+    "https://www.timelessphotoboothto.ca",
+    "https://timelessphotoboothto.ca",
+  ],
+}));
 
 const escapeHtml = (value) =>
   String(value)
